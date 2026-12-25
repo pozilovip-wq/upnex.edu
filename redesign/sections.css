@@ -1156,6 +1156,7 @@
   scroll-snap-align: start;
 }
 .reels li a {
+  position: relative; /* keeps the hidden label inside the swipe row */
   display: flex;
   width: 100%;
   flex-direction: column;
