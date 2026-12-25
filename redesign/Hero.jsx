@@ -1,11 +1,5 @@
+import HeroVideo from './HeroVideo.jsx'
 import { CONSULT_LINK } from './translations.js'
-
-const base = import.meta.env.BASE_URL
-const srcSet = (ext, widths) => widths.map((w) => `${base}img/hero-${w}.${ext} ${w}w`).join(', ')
-const PHONE = [480, 960] // the photo is darkened, so 960 stays sharp enough and loads much faster
-const ALL = [480, 960, 1600]
-// Landscape screens show the photo 118% wide; portrait screens show it by height.
-const SIZES = '(min-aspect-ratio: 1/1) 118vw, 75vh'
 
 export function Arrow() {
   return (
@@ -18,16 +12,7 @@ export function Arrow() {
 export default function Hero({ t }) {
   return (
     <section id="home" className="hero">
-      {/* The photo sits in its own layer so a muted video can replace it later. */}
-      <div className="hero-media">
-        <picture>
-          <source type="image/avif" media="(max-width: 767px)" srcSet={srcSet('avif', PHONE)} sizes={SIZES} />
-          <source type="image/webp" media="(max-width: 767px)" srcSet={srcSet('webp', PHONE)} sizes={SIZES} />
-          <source type="image/avif" srcSet={srcSet('avif', ALL)} sizes={SIZES} />
-          <source type="image/webp" srcSet={srcSet('webp', ALL)} sizes={SIZES} />
-          <img src={`${base}img/hero-960.webp`} alt={t.photoAlt} width="960" height="1280" fetchpriority="high" decoding="async" />
-        </picture>
-      </div>
+      <HeroVideo alt={t.photoAlt} />
 
       <div className="hero-inner">
         <div>

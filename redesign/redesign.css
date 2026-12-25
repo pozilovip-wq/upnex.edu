@@ -18,6 +18,7 @@
 }
 
 :root {
+  --sky: #7d97aa;
   --black: #000000;
   --ink: #0a0a0b;
   --line: rgba(255, 255, 255, 0.12);
@@ -458,6 +459,68 @@ html:has(.menu[open]) {
     padding-top: 24px;
   }
 }
+/* Video background. The person stands right of the middle, below the headline. */
+.hero-film :is(img, video) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 134%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+  animation: none;
+}
+.hero-film video {
+  opacity: 0;
+  transition: opacity 0.6s linear;
+}
+.hero-film video.on {
+  opacity: 1;
+}
+/* Tall screens: the film starts lower, so the face is below the text. Its sky fades into a plain sky color. */
+@media (max-aspect-ratio: 1/1) {
+  .hero-film {
+    isolation: isolate;
+    background: var(--sky);
+  }
+  .hero-film :is(img, video) {
+    top: 15%;
+    width: 100%;
+    height: 97%;
+    object-position: 46% 0;
+  }
+  .hero-film::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: calc(15% - 1px);
+    right: 0;
+    left: 0;
+    height: 17%;
+    background: linear-gradient(var(--sky), transparent);
+  }
+  .hero-film::after {
+    z-index: 2;
+  }
+}
+/* Laptops: three lines, so the headline stays left of the face. */
+@media (min-aspect-ratio: 1/1) and (min-width: 1024px) {
+  :root {
+    --hero-fs: clamp(50px, min(6.7vw, 12vh), 104px);
+  }
+  .hero .hero-title {
+    font-size: var(--hero-fs);
+  }
+  .hero-title .line + .line {
+    max-width: 6.6em;
+    white-space: normal;
+  }
+  /* and the flight line of the opening passes under those three lines */
+  .opening {
+    --op-shift: calc(190px + 3.06 * var(--hero-fs) - 50vh + 0.429 * min(100vh, 64.29vw));
+  }
+}
 .scroll-cue {
   position: absolute;
   bottom: 18px;
@@ -530,11 +593,11 @@ html.op-play .opening {
   animation: op-gone 1ms linear 2.8s forwards;
 }
 /* Landscape: the map sits lower, so the flight line stays clear of the headline. */
-.opening {
+:where(.opening) {
   /* short phones: push the map down until the flight line clears the headline */
   --op-shift: max(0px, 300px - 50vh + 27.5vw);
 }
-@media (min-aspect-ratio: 1/1) {
+@media (min-aspect-ratio: 1/1) and (max-width: 1023px) {
   .opening {
     --op-shift: calc(16vh + 0.21 * min(100vh, 64.29vw));
   }

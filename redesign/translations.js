@@ -21,7 +21,7 @@ export const TEXT = {
     closeMenu: 'Menyuni yopish',
     language: 'Til',
     scroll: 'Pastga oʻtish',
-    photoAlt: 'Oyatillo Bruklin koʻprigida, Nyu-York kechasi',
+    photoAlt: 'Oyatillo suv boʻyida koʻprikka qarab turibdi, quyosh botmoqda',
     about: {
       label: '[ 01 // BIZ HAQIMIZDA ]',
       title: ['Bir xil kenglik.', 'Boshqa imkoniyat.'],
@@ -151,7 +151,7 @@ export const TEXT = {
     closeMenu: 'Close menu',
     language: 'Language',
     scroll: 'Scroll down',
-    photoAlt: 'Oyatillo on the Brooklyn Bridge at night in New York',
+    photoAlt: 'Oyatillo by the water at sunset, looking at a bridge',
     about: {
       label: '[ 01 // ABOUT US ]',
       title: ['Same latitude.', 'Different opportunity.'],
