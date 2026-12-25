@@ -4,6 +4,18 @@ const base = import.meta.env.BASE_URL
 const PHONE = '(max-width: 767px) and (orientation: portrait)'
 const LOOP_FROM = 11.1667 // the walk to the water plays once; after it the calm part at the railing repeats
 const file = () => `${base}video/hero-${matchMedia(PHONE).matches ? 'tall' : 'wide'}.mp4`
+
+// Safari can get stuck before the first frame when it streams from the server,
+// so the small file is downloaded first and then played from memory.
+const saved = {}
+const download = (url) =>
+  (saved[url] ??= fetch(url)
+    .then((answer) => (answer.ok ? answer.blob() : Promise.reject(new Error('no video'))))
+    .then((blob) => URL.createObjectURL(blob))
+    .catch((error) => {
+      delete saved[url]
+      throw error
+    }))
 const wide = (ext) => [960, 1600].map((w) => `${base}img/hero-wide-${w}.${ext} ${w}w`).join(', ')
 
 // The still picture is the first frame of the video, so the change is invisible.
@@ -18,17 +30,24 @@ export default function HeroVideo({ alt }) {
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return
     let timer = 0
+    let wanted = null
+    const show = () => {
+      const url = (wanted = file())
+      // if the download fails the picture stays
+      download(url).then((ready) => wanted === url && setSrc(ready), () => {})
+    }
     const start = () => {
       // after the opening, so both never compete
-      timer = setTimeout(() => setSrc(file()), document.documentElement.classList.contains('op-play') ? 2400 : 200)
+      timer = setTimeout(show, document.documentElement.classList.contains('op-play') ? 2400 : 200)
     }
     if (document.readyState === 'complete') start()
     else addEventListener('load', start, { once: true })
     // a turned phone or a resized window gets the other version, at the same moment of the film
     const shape = matchMedia(PHONE)
-    const swap = () => setSrc((old) => old && file())
+    const swap = () => wanted && show()
     shape.addEventListener('change', swap)
     return () => {
+      wanted = null
       shape.removeEventListener('change', swap)
       clearTimeout(timer)
       removeEventListener('load', start)
