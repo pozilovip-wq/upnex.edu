@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 const base = import.meta.env.BASE_URL
 const PHONE = '(max-width: 767px) and (orientation: portrait)'
-const LOOP_FROM = 11.1667 // the walk to the water plays once; after it the calm part at the railing repeats
+const LOOP_FROM = 20.1 // the whole film plays once from second 0; after it the calm end at the railing repeats
 const file = () => `${base}video/hero-${matchMedia(PHONE).matches ? 'tall' : 'wide'}.mp4`
 
 // Safari can get stuck before the first frame when it streams from the server,
