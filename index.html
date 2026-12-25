@@ -1,13 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Upnex Education</title>
+    <meta name="theme-color" content="#000000" />
+    <title>UPNEX: AQSH universitetlariga qabul, grant va F-1 viza</title>
+    <meta name="description" content="Andijondagi UPNEX AQSH universitetiga hujjat topshirish, grant, F-1 viza va elchixona intervyusiga tayyorlaydi. Birinchi konsultatsiya bepul." />
+    <link rel="canonical" href="https://upnexuz.com/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="UPNEX" />
+    <meta property="og:url" content="https://upnexuz.com/" />
+    <meta property="og:title" content="UPNEX: AQSH universitetlariga qabul, grant va F-1 viza" />
+    <meta property="og:description" content="Andijondagi UPNEX AQSH universitetiga hujjat topshirish, grant, F-1 viza va elchixona intervyusiga tayyorlaydi. Birinchi konsultatsiya bepul." />
+    <meta property="og:image" content="https://upnexuz.com/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="uz_UZ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "UPNEX",
+        "url": "https://upnexuz.com/",
+        "logo": "https://upnexuz.com/favicon.png",
+        "address": { "@type": "PostalAddress", "streetAddress": "Milliy Tiklanish koʻchasi", "addressLocality": "Andijon", "addressCountry": "UZ" },
+        "sameAs": ["https://www.instagram.com/upnex.uz", "https://t.me/upnex_admin"]
+      }
+    </script>
+    <script>
+      // Before the first paint: decide whether the opening plays, and let anyone skip it.
+      ;(function () {
+        var root = document.documentElement
+        root.classList.add('js')
+        var seen = false
+        try {
+          seen = !!sessionStorage.getItem('upnex-opening')
+          sessionStorage.setItem('upnex-opening', '1')
+        } catch (e) {}
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        if (seen) return root.classList.add('op-fade')
+        root.classList.add('op-play')
+        var events = ['click', 'keydown', 'wheel', 'touchmove', 'scroll']
+        function done() {
+          root.classList.remove('op-play')
+          events.forEach(function (name) {
+            removeEventListener(name, done, true)
+          })
+        }
+        events.forEach(function (name) {
+          addEventListener(name, done, { capture: true, passive: true })
+        })
+        // Safety net: whatever happens, the opening is gone 3.5 s after the first frame.
+        requestAnimationFrame(function () {
+          setTimeout(done, 3500)
+        })
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/main.jsx"></script>
-    <script src="//code.tidio.co/6ro88qan337kjtvpljgnq0idfxhob6b8.js" async></script>
+    <script>
+      // The chat widget loads after the page is ready, so it never slows the first screen.
+      addEventListener('load', function () {
+        setTimeout(function () {
+          var chat = document.createElement('script')
+          chat.src = '//code.tidio.co/6ro88qan337kjtvpljgnq0idfxhob6b8.js'
+          chat.async = true
+          document.body.appendChild(chat)
+        }, 3000)
+      })
+    </script>
   </body>
 </html>

@@ -1,0 +1,845 @@
+/* UPNEX redesign, phase 1: tokens, header, hero and the opening. */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+}
+
+:root {
+  --black: #000000;
+  --ink: #0a0a0b;
+  --line: rgba(255, 255, 255, 0.12);
+  --white: #ffffff;
+  --mute: #a1a1aa;
+  --blue: #006af5; /* the logo's blue hue, bright enough for black and for white text */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html,
+body {
+  background: var(--black);
+}
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--blue);
+  color: var(--white);
+}
+
+/* Without JavaScript nothing may stay hidden. */
+html:not(.js) :is(.reveal, .reveal-scale, .reveal-left, .reveal-right) {
+  opacity: 1;
+  transform: none;
+}
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.btn .arrow {
+  transition: transform 0.3s var(--ease);
+}
+.btn-blue {
+  background: var(--blue);
+  color: var(--white);
+}
+.btn-light {
+  background: var(--white);
+  color: var(--black);
+}
+.btn-ghost {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--white);
+}
+@media (hover: hover) {
+  .btn:hover .arrow {
+    transform: translateX(4px);
+  }
+  .btn-blue:hover,
+  .btn-ghost:hover {
+    border-color: var(--white);
+    background: var(--white);
+    color: var(--black);
+  }
+  .btn-light:hover {
+    border-color: rgba(255, 255, 255, 0.55);
+    background: var(--black);
+    color: var(--white);
+  }
+}
+
+/* ─── Header: a floating glass pill ─── */
+.site-header {
+  position: fixed;
+  z-index: 50;
+  top: max(12px, env(safe-area-inset-top));
+  right: 0;
+  left: 0;
+  padding: 0 12px;
+  pointer-events: none;
+}
+.pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 8px 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(10, 10, 11, 0.45);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  color: var(--white);
+  pointer-events: auto;
+  transform-origin: top center;
+  transition: transform 0.3s var(--ease);
+}
+/* A darker layer that fades in after 80px of scrolling. */
+.pill::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+.is-compact .pill {
+  transform: scale(0.94);
+}
+.is-compact .pill::before {
+  opacity: 1;
+}
+.brand {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  color: var(--white);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.brand img {
+  width: 37px;
+  height: 34px;
+}
+.nav,
+.site-header .pill > .lang {
+  display: none;
+}
+.header-cta {
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.cta-long {
+  display: none;
+}
+@media (min-width: 480px) {
+  .cta-long {
+    display: inline;
+  }
+  .cta-short {
+    display: none;
+  }
+}
+.menu-button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--white);
+}
+html:not(.js) .menu-button {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .nav {
+    display: flex;
+    margin: 0 auto;
+  }
+  .nav a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 13px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 14.5px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav a:hover {
+    color: var(--white);
+  }
+  .site-header .pill > .lang {
+    display: flex;
+  }
+  .header-cta {
+    margin-left: 4px;
+    padding: 0 20px;
+  }
+  .pill > .menu-button {
+    display: none;
+  }
+}
+
+/* Language switch: a blue dot marks the active one */
+.lang {
+  display: flex;
+}
+.lang button {
+  position: relative;
+  min-width: 44px;
+  height: 44px;
+  color: var(--mute);
+  font: 500 12px/1 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.08em;
+}
+.lang button[aria-pressed='true'] {
+  color: var(--white);
+}
+.lang button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+/* Full-screen menu (under 1024px) */
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--black);
+  color: var(--white);
+  pointer-events: auto;
+}
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+  animation: fade-in 0.25s var(--ease);
+}
+.menu::backdrop {
+  background: var(--black);
+}
+html:has(.menu[open]) {
+  overflow: hidden;
+}
+.menu-top {
+  display: flex;
+  justify-content: space-between;
+  padding: max(21px, calc(env(safe-area-inset-top) + 9px)) 21px 0 23px;
+}
+.menu-links {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px;
+}
+.menu-links a {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(30px, 9vw, 44px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.menu-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 24px max(32px, env(safe-area-inset-bottom));
+}
+.menu-bottom .lang {
+  justify-content: center;
+}
+
+/* ─── Hero ─── */
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+}
+.hero-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.46);
+}
+.hero-media img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 47% 50%;
+  transform-origin: 50% 60%;
+  animation: hero-zoom 14s cubic-bezier(0.25, 0.5, 0.3, 1) both;
+}
+/* Landscape: a little wider than the screen, so the person sits right of the text. */
+@media (min-aspect-ratio: 1/1) {
+  .hero-media img {
+    width: 118%;
+    object-position: 50% 68%;
+  }
+}
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.hero-inner {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 1248px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  margin: 0 auto;
+  padding: 112px 20px 92px;
+}
+@media (min-width: 768px) {
+  .hero-inner {
+    padding: 136px 24px 64px;
+  }
+}
+.hero-route {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: rgba(255, 255, 255, 0.82);
+  font: 500 12px/1 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hero-title {
+  position: relative;
+  font-size: clamp(42px, 8vw, 112px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+@media (min-width: 400px) {
+  .hero-title {
+    font-size: clamp(44px, 8vw, 112px);
+  }
+}
+@media (min-width: 1024px) and (max-height: 700px) {
+  .hero-title {
+    font-size: clamp(56px, 13svh, 92px);
+  }
+}
+/* Each line rises from behind its own mask. */
+.hero-title .line {
+  display: block;
+  overflow: hidden;
+  margin-bottom: -0.1em;
+  padding-bottom: 0.1em;
+  white-space: nowrap;
+}
+.hero-title .line > span {
+  display: block;
+}
+/* Narrow phones: the second line breaks in two, so the headline can stay big. */
+@media (max-width: 519px) {
+  .hero-title .line + .line {
+    white-space: normal;
+  }
+}
+/* keeps the small text readable where the photo has bright street lights */
+.hero-route,
+.hero-sub {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 18px rgba(0, 0, 0, 0.75);
+}
+.hero-sub {
+  max-width: 390px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+@media (max-width: 479px) {
+  .hero-actions .btn {
+    width: 100%;
+  }
+}
+/* Portrait phones: text up top, buttons at the bottom, so the face stays clear. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero-media img {
+    top: -12%;
+    height: 112%;
+  }
+  .hero-inner {
+    justify-content: flex-start;
+    gap: 0;
+  }
+  .hero-bottom {
+    display: contents;
+  }
+  .hero-sub {
+    margin-top: 16px;
+  }
+  .hero-actions {
+    margin-top: auto;
+    padding-top: 24px;
+  }
+}
+.scroll-cue {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  display: grid;
+  width: 44px;
+  height: 56px;
+  margin-left: -22px;
+  place-items: center;
+}
+.scroll-cue span {
+  display: block;
+  width: 22px;
+  height: 34px;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+}
+.scroll-cue i {
+  display: block;
+  width: 3px;
+  height: 7px;
+  margin: 6px auto 0;
+  border-radius: 2px;
+  background: var(--white);
+  animation: scroll-dot 1.8s var(--ease) infinite;
+}
+.away .scroll-cue i {
+  animation-play-state: paused;
+}
+@keyframes scroll-dot {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0;
+    transform: translateY(11px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(11px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Later visits in the same session: a short fade instead of the opening. */
+html.op-fade :is(.hero, .site-header) {
+  animation: fade-in 0.4s ease both;
+}
+
+/* ─── Opening: 2.8 s ───────────────────────────────────────────────
+   0.0 map   0.4 Andijan   0.7 flight   1.5 New York
+   1.7 headline   2.3 split   2.8 gone                              */
+.opening {
+  display: none;
+}
+html.op-play .opening {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  animation: op-gone 1ms linear 2.8s forwards;
+}
+/* Landscape: the map sits lower, so the flight line stays clear of the headline. */
+.opening {
+  /* short phones: push the map down until the flight line clears the headline */
+  --op-shift: max(0px, 300px - 50vh + 27.5vw);
+}
+@media (min-aspect-ratio: 1/1) {
+  .opening {
+    --op-shift: calc(16vh + 0.21 * min(100vh, 64.29vw));
+  }
+}
+.op-half {
+  position: absolute;
+  top: var(--op-shift);
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.op-black {
+  fill: #000;
+  stroke: #000;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.op-latitude,
+.op-edge {
+  fill: none;
+  stroke-width: 1.5px;
+  opacity: 0;
+  vector-effect: non-scaling-stroke;
+}
+.op-latitude {
+  stroke: rgba(255, 255, 255, 0.28);
+}
+.op-edge {
+  stroke: var(--blue);
+}
+html.op-play :is(.op-latitude, .op-edge) {
+  animation: op-in 0.1s linear 2.2s forwards;
+}
+html.op-play .op-top {
+  animation: op-up 0.5s cubic-bezier(0.7, 0, 0.2, 1) 2.3s forwards;
+}
+html.op-play .op-bottom {
+  animation: op-down 0.5s cubic-bezier(0.7, 0, 0.2, 1) 2.3s forwards;
+}
+
+.op-stage {
+  position: absolute;
+  top: calc(50% + var(--op-shift));
+  left: 50%;
+  width: min(100%, calc(100vh * 210 / 135));
+  width: min(100%, calc(100svh * 210 / 135));
+  aspect-ratio: 210 / 135;
+  transform: translate(-50%, -50%);
+}
+html.op-play .op-stage {
+  animation: op-out 0.15s linear 2.2s forwards;
+}
+.op-stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* dots appear outward from Andijan, then dim behind the headline */
+.op-map path {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-opacity: 0.22;
+  stroke-width: 2px;
+  opacity: 0;
+  vector-effect: non-scaling-stroke;
+}
+@media (max-width: 700px) {
+  .op-map path {
+    stroke-width: 1.5px;
+  }
+}
+html.op-play .op-map path {
+  animation: op-in 0.2s ease-out forwards;
+  animation-delay: calc(var(--i) * 27ms);
+}
+html.op-play .op-map {
+  animation: op-dim 0.5s ease 1.7s forwards;
+}
+
+.op-arc path {
+  fill: none;
+  stroke: var(--blue);
+  stroke-linecap: round;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+.op-arc {
+  clip-path: inset(0 0 0 100%);
+}
+html.op-play .op-arc {
+  animation: op-draw 0.9s linear 0.7s forwards;
+}
+
+.op-city {
+  fill: none;
+  stroke: var(--blue);
+  stroke-linecap: round;
+  stroke-width: 10px;
+  opacity: 0;
+  vector-effect: non-scaling-stroke;
+}
+.op-pulse {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.5px;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  vector-effect: non-scaling-stroke;
+}
+html.op-play .op-city-a {
+  animation: op-in 0.15s linear 0.4s forwards;
+}
+html.op-play .op-pulse-a {
+  animation: op-pulse 0.6s ease-out 0.4s forwards;
+}
+html.op-play .op-city-n {
+  animation: op-in 0.15s linear 1.5s forwards;
+}
+html.op-play .op-pulse-n {
+  animation: op-pulse 0.45s ease-out 1.5s forwards;
+}
+.op-plane {
+  fill: #fff;
+  opacity: 0;
+}
+@media (max-width: 700px) {
+  .op-plane path {
+    transform: scale(2);
+  }
+}
+/* It flies, lands, and fades so the New York dot can light up. */
+html.op-play .op-plane {
+  animation: op-fly 0.9s linear 0.7s forwards, op-out 0.2s linear 1.58s forwards;
+}
+
+.op-label {
+  position: absolute;
+  color: #fff;
+  font: 500 12px/1 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  clip-path: inset(0 100% 0 0);
+}
+.op-label-a {
+  top: 29.05%;
+  left: 84.45%;
+  transform: translate(calc(-100% + 12px), 16px);
+}
+.op-label-n {
+  top: 29.1%;
+  left: 14.76%;
+  transform: translate(-12px, 16px);
+}
+html.op-play .op-label-a {
+  animation: op-type 0.3s steps(16) 0.4s forwards;
+}
+html.op-play .op-label-n {
+  animation: op-type 0.3s steps(17) 1.5s forwards;
+}
+
+.op-skip {
+  position: absolute;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 50%;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #000;
+  color: var(--mute);
+  font-family: system-ui, sans-serif; /* shows at once, without waiting for a font */
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+html.op-play .op-skip {
+  animation: op-out 0.15s linear 2.2s forwards;
+}
+
+/* The hero headline rises above the opening, so there is no jump when it ends. */
+html.op-play .hero-title {
+  z-index: 1100;
+  animation: op-lift 2.8s step-end forwards;
+}
+html.op-play .hero-title .line > span {
+  animation: line-rise 0.55s var(--ease) 1.7s both;
+}
+html.op-play .hero-title .line + .line > span {
+  animation-delay: 1.82s;
+}
+html.op-play .hero-rise {
+  animation: rise 0.7s var(--ease) both;
+  animation-delay: calc(2.42s + var(--d, 0ms));
+}
+
+@keyframes op-gone {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes op-lift {
+  0% {
+    z-index: 1100;
+  }
+  100% {
+    z-index: 1;
+  }
+}
+@keyframes line-rise {
+  from {
+    transform: translateY(115%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes op-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes op-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes op-dim {
+  to {
+    opacity: 0.4;
+  }
+}
+@keyframes op-pulse {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(4.5);
+  }
+}
+@keyframes op-type {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes op-up {
+  to {
+    transform: translateY(-101%);
+  }
+}
+@keyframes op-down {
+  to {
+    transform: translateY(101%);
+  }
+}
+@keyframes op-fly {
+  0% { opacity: 1; transform: translate(72.34px, -40.78px) rotate(-141deg); }
+  8.33% { opacity: 1; transform: translate(71.45px, -41.49px) rotate(-141.4deg); }
+  16.67% { opacity: 1; transform: translate(68.34px, -43.93px) rotate(-142.6deg); }
+  25% { opacity: 1; transform: translate(61.98px, -48.57px) rotate(-145.2deg); }
+  33.33% { opacity: 1; transform: translate(50.52px, -55.8px) rotate(-150.4deg); }
+  41.67% { opacity: 1; transform: translate(30.55px, -64.94px) rotate(-160.9deg); }
+  50% { opacity: 1; transform: translate(-0.83px, -70.37px) rotate(-180deg); }
+  58.33% { opacity: 1; transform: translate(-32.21px, -64.91px) rotate(-199.2deg); }
+  66.67% { opacity: 1; transform: translate(-52.18px, -55.75px) rotate(-209.6deg); }
+  75% { opacity: 1; transform: translate(-63.64px, -48.51px) rotate(-214.8deg); }
+  83.33% { opacity: 1; transform: translate(-70px, -43.86px) rotate(-217.5deg); }
+  91.67% { opacity: 1; transform: translate(-73.11px, -41.43px) rotate(-218.7deg); }
+  100% { opacity: 1; transform: translate(-74px, -40.71px) rotate(-219deg); }
+}
+@keyframes op-draw {
+  0% { clip-path: inset(0 0 0 84.85%); }
+  8.33% { clip-path: inset(0 0 0 84.42%); }
+  16.67% { clip-path: inset(0 0 0 82.94%); }
+  25% { clip-path: inset(0 0 0 79.91%); }
+  33.33% { clip-path: inset(0 0 0 74.46%); }
+  41.67% { clip-path: inset(0 0 0 64.95%); }
+  50% { clip-path: inset(0 0 0 50%); }
+  58.33% { clip-path: inset(0 0 0 35.06%); }
+  66.67% { clip-path: inset(0 0 0 25.55%); }
+  75% { clip-path: inset(0 0 0 20.1%); }
+  83.33% { clip-path: inset(0 0 0 17.07%); }
+  91.67% { clip-path: inset(0 0 0 15.59%); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening {
+    display: none !important;
+  }
+  .hero-media img,
+  .scroll-cue i {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
