@@ -406,7 +406,7 @@
 }
 /* a faint track, the blue line that draws over it, the dot of this step, the plane at the tip */
 .step-line::before,
-.step-line b {
+.step-track {
   content: '';
   position: absolute;
   top: 17px;
@@ -415,13 +415,40 @@
   width: 2px;
   background: var(--line);
 }
-.step-line b {
+.step-track {
+  left: 0;
+  width: 24px;
+  background: none;
+  clip-path: inset(0 -10px);
+}
+.step-tip {
+  position: sticky;
+  top: 60vh;
+  height: 0;
+}
+.step-tip::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 11px;
+  width: 2px;
+  height: 200vh;
   background: var(--blue);
-  transform-origin: top;
+}
+.step-tip svg {
+  position: absolute;
+  top: -11px;
+  left: 1px;
+}
+/* one plane only: on the newest lit step */
+.step-tip svg {
+  opacity: 0;
+}
+.step.is-on:not(:has(+ .is-on)) .step-tip svg {
+  opacity: 1;
 }
 .step:last-child .step-line::before,
-.step:last-child .step-line b,
-.step:last-child .step-line svg {
+.step:last-child .step-track {
   display: none;
 }
 .step-line i {
@@ -446,12 +473,6 @@
 .is-on .step-line i::after {
   opacity: 1;
   transform: none;
-}
-.step-line svg {
-  position: absolute;
-  top: 6px;
-  left: 1px;
-  opacity: 0;
 }
 .step-text {
   grid-column: 2;
@@ -529,15 +550,12 @@
     grid-column: 2;
   }
   .step-line::before,
-  .step-line b {
+  .step-track {
     top: 24px;
     bottom: -24px;
   }
   .step-line i {
     top: 18px;
-  }
-  .step-line svg {
-    top: 13px;
   }
   .panel {
     grid-row: 1;
@@ -658,11 +676,9 @@
   position: relative;
   font: 44px/1.1 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
 }
-/* white text turns black exactly where the white fill has passed */
 .p-tiles b {
   position: relative;
-  color: #fff;
-  mix-blend-mode: difference;
+  color: #000;
 }
 .p-tiles b {
   font-size: 11.5px;
@@ -715,6 +731,13 @@
 .motion .panel.in .p-tiles i {
   transform: none;
   transition: transform 0.55s var(--ease) calc(0.2s + var(--n) * 0.17s);
+}
+.motion .panel .p-tiles b {
+  color: #fff;
+}
+.motion .panel.in .p-tiles b {
+  color: #000;
+  transition: color 0.2s linear calc(0.3s + var(--n) * 0.17s);
 }
 .motion .panel .p-tiles em {
   transform: translateY(6px) scale(0.86);
@@ -935,7 +958,7 @@
 }
 .motion .panel.in .p-long {
   clip-path: inset(-10px);
-  transition: clip-path 0.82s linear 1.9s;
+  transition: clip-path 0.825s cubic-bezier(0.45, 0, 0.55, 1) 1.9s;
 }
 .motion .panel.in .p-hub {
   animation: show 0.25s 2.65s both;
@@ -995,41 +1018,133 @@
     transform: translate(50cqw, 37cqw);
     animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
   }
-  40.0% {
+  40.00% {
     opacity: 1;
-    transform: translate(91.5cqw, 14.5cqw) rotate(-62deg) scale(0.26);
+    transform: translate(91.500cqw, 14.500cqw) rotate(-62.2deg) scale(0.26);
   }
-  48.3% {
+  41.83% {
     opacity: 1;
-    transform: translate(88.65cqw, 13.62cqw) rotate(-85deg) scale(0.26);
+    transform: translate(91.464cqw, 14.481cqw) rotate(-62.5deg) scale(0.26);
   }
-  56.5% {
+  43.67% {
     opacity: 1;
-    transform: translate(85.8cqw, 14cqw) rotate(-109deg) scale(0.26);
+    transform: translate(91.355cqw, 14.425cqw) rotate(-63.3deg) scale(0.26);
   }
-  64.8% {
+  45.50% {
     opacity: 1;
-    transform: translate(82.95cqw, 15.62cqw) rotate(-128deg) scale(0.26);
+    transform: translate(91.166cqw, 14.333cqw) rotate(-64.6deg) scale(0.26);
   }
-  73.0% {
+  47.33% {
     opacity: 1;
-    transform: translate(80.1cqw, 18.49cqw) rotate(-141deg) scale(0.26);
+    transform: translate(90.894cqw, 14.209cqw) rotate(-66.6deg) scale(0.26);
   }
-  81.3% {
+  49.17% {
     opacity: 1;
-    transform: translate(77.25cqw, 22.61cqw) rotate(-149deg) scale(0.26);
+    transform: translate(90.532cqw, 14.063cqw) rotate(-69.3deg) scale(0.26);
   }
-  89.5% {
+  51.00% {
     opacity: 1;
-    transform: translate(74.4cqw, 27.98cqw) rotate(-155deg) scale(0.26);
+    transform: translate(90.079cqw, 13.907cqw) rotate(-72.9deg) scale(0.26);
   }
-  95.0% {
+  52.83% {
     opacity: 1;
-    transform: translate(72.5cqw, 32.25cqw) rotate(-157deg) scale(0.26);
+    transform: translate(89.529cqw, 13.761cqw) rotate(-77.4deg) scale(0.26);
+  }
+  54.67% {
+    opacity: 1;
+    transform: translate(88.881cqw, 13.649cqw) rotate(-83.0deg) scale(0.26);
+  }
+  56.50% {
+    opacity: 1;
+    transform: translate(88.134cqw, 13.599cqw) rotate(-89.5deg) scale(0.26);
+  }
+  58.33% {
+    opacity: 1;
+    transform: translate(87.292cqw, 13.646cqw) rotate(-96.9deg) scale(0.26);
+  }
+  60.17% {
+    opacity: 1;
+    transform: translate(86.360cqw, 13.826cqw) rotate(-104.8deg) scale(0.26);
+  }
+  62.00% {
+    opacity: 1;
+    transform: translate(85.348cqw, 14.172cqw) rotate(-112.8deg) scale(0.26);
+  }
+  63.83% {
+    opacity: 1;
+    transform: translate(84.271cqw, 14.713cqw) rotate(-120.3deg) scale(0.26);
+  }
+  65.67% {
+    opacity: 1;
+    transform: translate(83.147cqw, 15.467cqw) rotate(-127.2deg) scale(0.26);
+  }
+  67.50% {
+    opacity: 1;
+    transform: translate(82.000cqw, 16.437cqw) rotate(-133.1deg) scale(0.26);
+  }
+  69.33% {
+    opacity: 1;
+    transform: translate(80.853cqw, 17.611cqw) rotate(-138.0deg) scale(0.26);
+  }
+  71.17% {
+    opacity: 1;
+    transform: translate(79.729cqw, 18.955cqw) rotate(-142.1deg) scale(0.26);
+  }
+  73.00% {
+    opacity: 1;
+    transform: translate(78.652cqw, 20.427cqw) rotate(-145.4deg) scale(0.26);
+  }
+  74.83% {
+    opacity: 1;
+    transform: translate(77.640cqw, 21.971cqw) rotate(-148.1deg) scale(0.26);
+  }
+  76.67% {
+    opacity: 1;
+    transform: translate(76.708cqw, 23.534cqw) rotate(-150.2deg) scale(0.26);
+  }
+  78.50% {
+    opacity: 1;
+    transform: translate(75.866cqw, 25.060cqw) rotate(-152.0deg) scale(0.26);
+  }
+  80.33% {
+    opacity: 1;
+    transform: translate(75.119cqw, 26.505cqw) rotate(-153.3deg) scale(0.26);
+  }
+  82.17% {
+    opacity: 1;
+    transform: translate(74.471cqw, 27.828cqw) rotate(-154.4deg) scale(0.26);
+  }
+  84.00% {
+    opacity: 1;
+    transform: translate(73.921cqw, 29.002cqw) rotate(-155.3deg) scale(0.26);
+  }
+  85.83% {
+    opacity: 1;
+    transform: translate(73.468cqw, 30.005cqw) rotate(-156.0deg) scale(0.26);
+  }
+  87.67% {
+    opacity: 1;
+    transform: translate(73.106cqw, 30.826cqw) rotate(-156.5deg) scale(0.26);
+  }
+  89.50% {
+    opacity: 1;
+    transform: translate(72.834cqw, 31.459cqw) rotate(-156.9deg) scale(0.26);
+  }
+  91.33% {
+    opacity: 1;
+    transform: translate(72.645cqw, 31.904cqw) rotate(-157.1deg) scale(0.26);
+  }
+  93.17% {
+    opacity: 1;
+    transform: translate(72.536cqw, 32.165cqw) rotate(-157.3deg) scale(0.26);
+  }
+  95.00% {
+    opacity: 1;
+    transform: translate(72.500cqw, 32.250cqw) rotate(-157.3deg) scale(0.26);
   }
   100% {
     opacity: 0;
-    transform: translate(72.5cqw, 32.25cqw) rotate(-157deg) scale(0.26);
+    transform: translate(72.500cqw, 32.250cqw) rotate(-157.3deg) scale(0.26);
   }
 }
 @keyframes fold {
@@ -1053,6 +1168,9 @@
   font: italic 400 clamp(38px, 7vw, 96px) / 1.12 'Source Serif 4', Georgia, serif;
   letter-spacing: -0.02em;
   text-align: center;
+}
+.word {
+  transition: opacity 0.35s linear;
 }
 .quote-line {
   display: block;

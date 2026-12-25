@@ -1,22 +1,5 @@
-import { useRef } from 'react'
 import { Check, Headline, Label } from './Section.jsx'
 import { PLACES, USA_DOTS } from './usaMap.js'
-import { useScrollIn } from './useMotion.js'
-
-// The flight line: each step owns the piece of line that leads to the next one.
-function drawLine(section, height) {
-  const at = height * 0.6
-  section.querySelectorAll('.step').forEach((step) => {
-    const box = step.querySelector('.step-line').getBoundingClientRect()
-    step.classList.toggle('is-on', box.top <= at)
-    if (!step.nextElementSibling) return
-    const p = Math.min(1, Math.max(0, (at - box.top) / box.height))
-    step.querySelector('.step-line b').style.transform = `scaleY(${p})`
-    const tip = step.querySelector('.step-line svg')
-    tip.style.transform = `translateY(${p * box.height}px)`
-    tip.style.opacity = p > 0 && p < 1 ? 1 : 0
-  })
-}
 
 function Profile({ t }) {
   return (
@@ -158,6 +141,8 @@ function Arrival({ t, places }) {
             </g>
           )
         })}
+      </svg>
+      <svg viewBox="0 0 400 280" aria-hidden="true">
         {ROUTES.map(({ id, style }) => (
           <g key={id} transform={`translate(${HUB_X} ${HUB_Y})`}>
             <g className="p-jet" style={style}>
@@ -180,11 +165,8 @@ function Arrival({ t, places }) {
 const PANELS = [Profile, Admission, Visa, Arrival]
 
 export default function Process({ t }) {
-  const ref = useRef(null)
-  useScrollIn(ref, drawLine)
-
   return (
-    <section id="process" className="block process" ref={ref}>
+    <section id="process" className="block process">
       <div className="wrap">
         <Label>{t.label}</Label>
         <Headline lines={t.title} />
@@ -201,11 +183,15 @@ export default function Process({ t }) {
                   <p>{step.text}</p>
                 </div>
                 <div className="step-line" aria-hidden="true">
-                  <b />
+                  {/* the plane sticks to one height of the screen and pulls the blue line along */}
+                  <div className="step-track">
+                    <div className="step-tip">
+                      <svg width="22" height="22" viewBox="-5 -5 10 10">
+                        <path d="M0 4.4-3.4-3.4 0-1.7 3.4-3.4Z" fill="#fff" />
+                      </svg>
+                    </div>
+                  </div>
                   <i />
-                  <svg width="22" height="22" viewBox="-5 -5 10 10">
-                    <path d="M0 4.4-3.4-3.4 0-1.7 3.4-3.4Z" fill="#fff" />
-                  </svg>
                 </div>
                 <div className={`panel panel-${i + 1}`} data-play="" aria-hidden="true">
                   <span className="sample">{t.sample}</span>

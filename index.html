@@ -64,14 +64,18 @@
     <div id="root"></div>
     <script type="module" src="/main.jsx"></script>
     <script>
-      // The chat widget loads after the page is ready, so it never slows the first screen.
+      // The chat widget loads in a quiet moment, well after the opening, so it never makes the motion stutter.
       addEventListener('load', function () {
-        setTimeout(function () {
+        function load() {
           var chat = document.createElement('script')
           chat.src = '//code.tidio.co/6ro88qan337kjtvpljgnq0idfxhob6b8.js'
           chat.async = true
           document.body.appendChild(chat)
-        }, 3000)
+        }
+        setTimeout(function () {
+          if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 })
+          else load()
+        }, 9000)
       })
     </script>
   </body>

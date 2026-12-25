@@ -25,9 +25,16 @@ export function useMotion() {
     loop.observe(hero)
     const observers = [
       loop,
-      watch('[data-in]', { rootMargin: '0px 0px -10% 0px' }),
+      watch('[data-in]', { rootMargin: '0px 0px -3% 0px' }),
       watch('[data-play]', { threshold: 0.55 }),
     ]
+    // a step lights up when its dot passes the plane, which sticks at 60% of the screen height
+    const steps = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.target.closest('.step').classList.toggle('is-on', entry.isIntersecting)),
+      { rootMargin: '100000px 0px -40% 0px' }
+    )
+    document.querySelectorAll('.step-line > i').forEach((dot) => steps.observe(dot))
+    observers.push(steps)
     document.documentElement.classList.add('motion')
     return () => {
       observers.forEach((observer) => observer.disconnect())
