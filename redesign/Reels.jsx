@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const REEL = 'https://www.instagram.com/reel/'
 const base = import.meta.env.BASE_URL
@@ -10,6 +10,16 @@ const srcSet = (name, ext) => [360, 640].map((w) => `${base}img/reel-${name}-${w
 export default function Reels({ t }) {
   const [playing, setPlaying] = useState(null)
   const dialog = useRef(null)
+  const row = useRef(null)
+
+  // The covers sit in a swipe row, where Safari may not notice that lazy pictures are needed.
+  // Once the page has loaded, ask for them directly.
+  useEffect(() => {
+    const load = () => row.current?.querySelectorAll('img').forEach((img) => (img.loading = 'eager'))
+    if (document.readyState === 'complete') load()
+    else window.addEventListener('load', load, { once: true })
+    return () => window.removeEventListener('load', load)
+  }, [])
 
   const play = (event, id) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return
@@ -21,7 +31,7 @@ export default function Reels({ t }) {
   return (
     <div className="reels">
       <h3 className="reels-title" data-in="">{t.title}</h3>
-      <ul data-in="" tabIndex={0} aria-label={t.title}>
+      <ul ref={row} data-in="" tabIndex={0} aria-label={t.title}>
         {t.items.map((item) => (
           <li key={item.id}>
             <a href={`${REEL}${item.id}/`} target="_blank" rel="noopener noreferrer" onClick={(event) => play(event, item.id)}>

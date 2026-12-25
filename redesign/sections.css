@@ -396,7 +396,7 @@
 }
 .step {
   display: grid;
-  grid-template-columns: 24px 1fr;
+  grid-template-columns: 24px minmax(0, 1fr);
   column-gap: 20px;
 }
 .step-line {
@@ -507,6 +507,10 @@
   position: relative;
   grid-column: 2;
   container-type: inline-size;
+  /* Safari: without a fixed width it stretches the height first and then grows too wide */
+  width: 100%;
+  min-width: 0;
+  align-self: start;
   aspect-ratio: 400 / 280;
   margin: 24px 0 56px;
   border: 1px solid var(--line);
@@ -534,7 +538,7 @@
     margin-top: 88px;
   }
   .step {
-    grid-template-columns: 1fr 24px minmax(0, 520px);
+    grid-template-columns: minmax(0, 1fr) 24px minmax(0, 520px);
     column-gap: 64px;
   }
   .step-text {
